@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14245c">
+  <title>SDDDP | Customer Support</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#18213b}
+    header{background:linear-gradient(135deg,#14245c,#3156a8);color:#fff;padding:34px 20px 28px;text-align:center}
+    .logo{width:76px;height:76px;border-radius:22px;margin:0 auto 12px;background:#fff;color:#193477;display:grid;place-items:center;font-weight:900;font-size:23px;box-shadow:0 8px 24px #07194355}
+    h1{margin:0;font-size:27px}header p{margin:9px 0 0;color:#e1e8ff}
+    main{max-width:720px;margin:22px auto;padding:0 15px}
+    .notice{background:#fff7df;border:1px solid #f0d58a;border-radius:13px;padding:13px 15px;font-size:13px;line-height:1.5;margin-bottom:17px}
+    .card{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 22px #1c326012;margin-bottom:17px}
+    h2{font-size:19px;margin:0 0 15px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .issue{border:1px solid #dce3f2;border-radius:12px;padding:14px 10px;text-align:center;background:#f9faff;font-weight:700;color:#243d80}
+    label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}
+    input,select,textarea{width:100%;padding:13px;border:1px solid #ccd5e7;border-radius:10px;font:inherit;background:#fff}
+    textarea{min-height:100px;resize:vertical}
+    button{width:100%;border:0;border-radius:11px;padding:14px;background:#2469d8;color:white;font-size:16px;font-weight:700;margin-top:16px}
+    .small{font-size:12px;color:#68738b;line-height:1.5}.links a{display:block;padding:13px;border:1px solid #dce3f2;border-radius:11px;text-decoration:none;color:#2453a6;margin-top:9px;font-weight:700}
+    footer{text-align:center;color:#6c7690;font-size:12px;padding:10px 20px 28px}
+    @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:16px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">SDDDP</div>
+  <h1>Customer Support</h1>
+  <p>Support request and issue assistance</p>
+</header>
+<main>
+  <div class="notice"><strong>सुरक्षा सूचना:</strong> यह स्वतंत्र सहायता पेज है; यह किसी बैंक, भुगतान ऐप या कंपनी की आधिकारिक वेबसाइट होने का दावा नहीं करता। कभी भी पासवर्ड, OTP, UPI PIN, कार्ड PIN या recovery code साझा न करें।</div>
+  <section class="card">
+    <h2>अपनी समस्या चुनें</h2>
+    <div class="grid">
+      <div class="issue">Selling Issue</div>
+      <div class="issue">Deposit Issue</div>
+      <div class="issue">Pending Issue</div>
+      <div class="issue">UPI Change</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Support Request</h2>
+    <form id="supportForm">
+      <label for="name">नाम</label>
+      <input id="name" name="name" maxlength="80" required placeholder="अपना नाम लिखें">
+      <label for="mobile">मोबाइल नंबर</label>
+      <input id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर">
+      <label for="issue">समस्या का प्रकार</label>
+      <select id="issue" name="issue" required>
+        <option value="">चुनें</option><option>Selling Issue</option><option>Deposit Issue</option><option>Pending Issue</option><option>UPI Change</option><option>Other</option>
+      </select>
+      <label for="details">समस्या का विवरण</label>
+      <textarea id="details" name="details" maxlength="1000" required placeholder="समस्या संक्षेप में बताएं"></textarea>
+      <p class="small">इस फॉर्म में पासवर्ड, OTP, UPI PIN या बैंकिंग गोपनीय जानकारी न लिखें। Submit करने पर अभी कोई डेटा सर्वर या Telegram bot को नहीं भेजा जाता; इसके लिए सुरक्षित backend और आपकी bot configuration अलग से जोड़नी होगी।</p>
+      <button type="submit">Submit Request</button>
+      <p id="status" class="small" role="status"></p>
+    </form>
+  </section>
+  <section class="card links">
+    <h2>Contact</h2>
+    <p class="small">अपना सत्यापित आधिकारिक support contact यहाँ जोड़ें।</p>
+    <a href="https://t.me/" target="_blank" rel="noopener">Telegram पर संपर्क करें</a>
+  </section>
+</main>
+<footer>SDDDP Customer Support • स्वतंत्र सहायता पेज</footer>
+<script>
+document.getElementById('supportForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('status').textContent =
+    'फॉर्म का नमूना तैयार है। इसे भेजने के लिए वेबसाइट में सुरक्षित backend जोड़ना बाकी है।';
+});
+</script>
+</body>
+</html>
